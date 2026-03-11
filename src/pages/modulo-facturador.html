@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo Facturador - DIFACTU</title>
+  <meta name="description" content="DIFACTU Facturador es una solución para la emisión de facturación electrónica y control de stock, diseñada para independientes, pequeños comercios y microempresas.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232fc1ff'/><text x='50' y='68' font-size='48' font-weight='bold' text-anchor='middle' fill='%23101218'>D</text></svg>">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="../index.html" class="header__logo">
+          <div class="header__logo-icon">D</div>
+          <span class="header__logo-text">DI<span>FACTU</span></span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="../index.html" class="nav__link">Facturación Electrónica</a>
+          <a href="recepcion-electronica.html" class="nav__link">Recepción</a>
+          <a href="modulo-facturador.html" class="nav__link">Módulo facturador</a>
+          <a href="#" class="nav__link">Ingreso</a>
+          <div class="nav__item">
+            <a href="#" class="nav__link">Acerca de &#9662;</a>
+            <div class="nav__dropdown">
+              <a href="integraciones.html" class="nav__dropdown-link">Integraciones</a>
+              <a href="#" class="nav__dropdown-link">Nosotros</a>
+              <a href="gestion-proyectos.html" class="nav__dropdown-link">Gestión de clientes</a>
+              <div class="nav__sub-dropdown-wrap">
+                <a href="#" class="nav__dropdown-link">Países &#9656;</a>
+                <div class="nav__sub-dropdown">
+                  <a href="#" class="nav__dropdown-link">DIFACTU Argentina</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Bolivia</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Costa Rica</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Ecuador</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU España</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Perú</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="contactenos.html" class="nav__cta-btn">Contáctanos</a>
+        </nav>
+
+        <div class="nav__toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VOLVER A DIFACTU -->
+  <div style="padding-top:90px;text-align:center;">
+    <a href="../index.html" class="btn" style="font-size:0.82rem;padding:10px 28px;">&#8592; Volver a DIFACTU</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" style="padding-top:60px;">
+    <div class="container">
+      <h1 data-editable="facturador-hero-title">Módulo Facturador</h1>
+      <p data-editable="facturador-hero-text">DIFACTU Facturador es una solución para la emisión de facturación electrónica y control de stock. Está diseñada para independientes, pequeños comercios y microempresas que buscan una herramienta eficiente, intuitiva y fácil de usar, sin necesidad de contar con una solución contable o un ERP.</p>
+    </div>
+    <div class="page-hero__shape">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path class="shape-fill" opacity="0.33" d="M473,67.3c-203.9,88.3-263.1-34-320.3,0C66,119.1,0,59.7,0,59.7V0h1000v59.7 c0,0-62.1,26.1-94.9,29.3c-32.8,3.3-62.8-12.3-75.8-22.1C806,49.6,745.3,8.7,694.9,4.7S492.4,59,473,67.3z"/>
+        <path class="shape-fill" opacity="0.66" d="M734,67.3c-45.5,0-77.2-23.2-129.1-39.1c-28.6-8.7-150.3-10.1-254,39.1 s-91.7-34.4-149.2,0C115.7,118.3,0,39.8,0,39.8V0h1000v36.5c0,0-28.2-18.5-92.1-18.5C810.2,18.1,775.7,67.3,734,67.3z"/>
+        <path class="shape-fill" d="M766.1,28.9c-200-57.5-266,65.5-395.1,19.5C242,1.8,242,5.4,184.8,20.6C128,35.8,132.3,44.9,89.9,52.5C28.6,63.7,0,0,0,0 h1000c0,0-9.9,40.9-83.6,48.1S829.6,47,766.1,28.9z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MÓDULOS PRINCIPALES -->
+  <section class="section" id="modulos">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="facturador-modulos-title">Módulos Principales</h2>
+        <p data-editable="facturador-modulos-subtitle">Conoce las funcionalidades clave de DIFACTU Facturador</p>
+      </div>
+      <div class="features-grid fade-up" style="grid-template-columns:repeat(3,1fr);">
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128196;</div>
+          <h3 class="feature-card__title" data-editable="facturador-mod1-title">Facturación Eficiente</h3>
+          <p class="feature-card__text" data-editable="facturador-mod1-text">Emite facturas electrónicas de manera rápida y precisa. Diseñado para adaptarse a las necesidades de pequeños comercios, garantizando que tu proceso de facturación electrónica sea siempre fluido y sin complicaciones.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128202;</div>
+          <h3 class="feature-card__title" data-editable="facturador-mod2-title">Reportes Detallados</h3>
+          <p class="feature-card__text" data-editable="facturador-mod2-text">Obtén informes detallados sobre tus ventas, ingresos y otros indicadores claves. Nuestro módulo de reportes te brinda en tiempo real la información que necesitas para tomar decisiones inteligentes y estratégicas.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128230;</div>
+          <h3 class="feature-card__title" data-editable="facturador-mod3-title">Gestión de Stock</h3>
+          <p class="feature-card__text" data-editable="facturador-mod3-text">Controla tu inventario de manera eficiente con nuestro módulo de stock. Mantén un registro actualizado de tus productos, evita sobreexistencias y garantiza que siempre tengas lo que tus clientes necesitan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIR DIFACTU FACTURADOR -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="facturador-porque-title">¿Por Qué Elegir DIFACTU Facturador?</h2>
+        <p data-editable="facturador-porque-subtitle">La herramienta ideal para independientes y pequeños negocios que quieren facturar sin complicaciones.</p>
+      </div>
+      <div class="why-grid fade-up">
+        <div class="why-card">
+          <div class="why-card__icon">&#9889;</div>
+          <h4 data-editable="facturador-why1-title">Fácil de usar</h4>
+          <p data-editable="facturador-why1-text">Interfaz intuitiva que no requiere conocimientos contables ni técnicos. Empieza a facturar desde el primer día sin curvas de aprendizaje.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">&#128176;</div>
+          <h4 data-editable="facturador-why2-title">Ahorra costos</h4>
+          <p data-editable="facturador-why2-text">No necesitas invertir en un ERP costoso ni en software contable complejo. DIFACTU Facturador te da todo lo que necesitas a un precio accesible.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">&#128274;</div>
+          <h4 data-editable="facturador-why3-title">Cumplimiento DIAN</h4>
+          <p data-editable="facturador-why3-text">Todas las facturas generadas cumplen con la normatividad de la DIAN, incluyendo firma digital y validación electrónica en tiempo real.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">&#128172;</div>
+          <h4 data-editable="facturador-why4-title">Soporte dedicado</h4>
+          <p data-editable="facturador-why4-text">Nuestro equipo de soporte está disponible 8x5 para resolver cualquier duda o inconveniente que puedas tener con la plataforma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section class="section" id="planes">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="facturador-planes-title">Planes</h2>
+        <p data-editable="facturador-planes-subtitle">¡No inviertas más! Escoge el plan que más se adecúe a tus necesidades</p>
+      </div>
+      <div class="pricing-grid fade-up" style="grid-template-columns:repeat(5,1fr);">
+        <!-- Plan 150 docs -->
+        <div class="pricing-card">
+          <div class="pricing-card__docs">150</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepción documentos</li>
+            <li>Recepción y emisión eventos DIAN</li>
+            <li>Certificado Digital (Del proveedor tecnológico)</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$195.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+        <!-- Plan 200 docs -->
+        <div class="pricing-card">
+          <div class="pricing-card__docs">200</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepción documentos</li>
+            <li>Recepción y emisión eventos DIAN</li>
+            <li>Certificado Digital (Del proveedor tecnológico)</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$234.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+        <!-- Plan 500 docs -->
+        <div class="pricing-card">
+          <div class="pricing-card__docs">500</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepción documentos</li>
+            <li>Recepción y emisión eventos DIAN</li>
+            <li>Certificado Digital (Del proveedor tecnológico)</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$284.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+        <!-- Plan 1000 docs -->
+        <div class="pricing-card">
+          <div class="pricing-card__docs">1000</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepción documentos</li>
+            <li>Recepción y emisión eventos DIAN</li>
+            <li>Certificado Digital (Del proveedor tecnológico)</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$479.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+        <!-- Plan 1500 docs -->
+        <div class="pricing-card">
+          <div class="pricing-card__docs">1500</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepción documentos</li>
+            <li>Recepción y emisión eventos DIAN</li>
+            <li>Certificado Digital (Del proveedor tecnológico)</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$554.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+      </div>
+      <div class="fade-up" style="text-align:center;margin-top:40px;">
+        <p style="color:var(--text-light);font-size:1rem;margin-bottom:16px;">¿Necesitas un plan personalizado? Hablemos y diseñemos uno que se adapte a tu negocio.</p>
+        <a href="contactenos.html" class="btn">Contáctanos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LLEVA TU EMPRESA AL SIGUIENTE NIVEL -->
+  <section class="section section--light" style="text-align:center;">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="facturador-cta-title">Lleva tu empresa al siguiente nivel</h2>
+        <p data-editable="facturador-cta-text">Simplifica tu facturación electrónica y el control de tu inventario con DIFACTU Facturador. Únete a los cientos de negocios que ya confían en nosotros para gestionar sus procesos de forma eficiente y sin complicaciones.</p>
+      </div>
+      <div class="fade-up">
+        <a href="contactenos.html" class="btn" style="padding:16px 48px;font-size:0.95rem;">Comienza ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="facturador-testimonios-title">Lo que dicen nuestros clientes</h2>
+      </div>
+      <div class="features-grid fade-up" style="grid-template-columns:repeat(3,1fr);">
+        <div class="feature-card" style="text-align:left;">
+          <p class="feature-card__text" style="font-style:italic;margin-bottom:16px;">"Desde que implementamos DIFACTU Facturador, el proceso de emisión de facturas se redujo a la mitad del tiempo. Es muy intuitivo y el soporte siempre responde rápido."</p>
+          <p style="font-weight:700;color:var(--dark);font-size:0.9rem;">Carlos M.</p>
+          <p style="font-size:0.82rem;color:var(--text-light);">Propietario, Tienda El Buen Precio</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+          <p class="feature-card__text" style="font-style:italic;margin-bottom:16px;">"Como independiente, necesitaba algo sencillo y económico. DIFACTU Facturador fue la respuesta perfecta: facturo, controlo mi inventario y genero reportes desde un solo lugar."</p>
+          <p style="font-weight:700;color:var(--dark);font-size:0.9rem;">Laura P.</p>
+          <p style="font-size:0.82rem;color:var(--text-light);">Consultora independiente</p>
+        </div>
+        <div class="feature-card" style="text-align:left;">
+          <p class="feature-card__text" style="font-style:italic;margin-bottom:16px;">"El control de stock nos ayudó a evitar sobreexistencias y a mantener siempre lo que nuestros clientes necesitan. Lo recomiendo totalmente para microempresas."</p>
+          <p style="font-weight:700;color:var(--dark);font-size:0.9rem;">Andrés R.</p>
+          <p style="font-size:0.82rem;color:var(--text-light);">Gerente, MiniMarket Express</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="../index.html" class="header__logo" style="margin-bottom:16px;">
+            <div class="header__logo-icon">D</div>
+            <span class="header__logo-text">DI<span>FACTU</span></span>
+          </a>
+          <p data-editable="facturador-footer-brand">Líder de Facturación Electrónica en América Latina.</p>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="facturador-footer-links-title">Enlaces</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="contactenos.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="facturador-footer-social-title">Síguenos en nuestras redes sociales</h4>
+          <div class="footer__social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">yt</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright &copy; 2026 DIFACTU</span>
+        <a href="politicas-privacidad.html">Política de Protección de Datos Personales</a>
+        <span>Desarrollado por DIFACTU</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Volver arriba">&#8593;</button>
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/admin.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

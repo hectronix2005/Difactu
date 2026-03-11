@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recepcion Electronica - DIFACTU</title>
+  <meta name="description" content="Receptor de facturas electronicas. Registra los eventos de tus facturas, optimiza costos y aprovecha beneficios tributarios con DIFACTU.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232fc1ff'/><text x='50' y='68' font-size='48' font-weight='bold' text-anchor='middle' fill='%23101218'>D</text></svg>">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="../index.html" class="header__logo">
+          <div class="header__logo-icon">D</div>
+          <span class="header__logo-text">DI<span>FACTU</span></span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="../index.html" class="nav__link">Facturacion Electronica</a>
+          <a href="recepcion-electronica.html" class="nav__link">Recepcion</a>
+          <a href="modulo-facturador.html" class="nav__link">Modulo facturador</a>
+          <a href="#" class="nav__link">Ingreso</a>
+          <div class="nav__item">
+            <a href="#" class="nav__link">Acerca de &#9662;</a>
+            <div class="nav__dropdown">
+              <a href="integraciones.html" class="nav__dropdown-link">Integraciones</a>
+              <a href="#" class="nav__dropdown-link">Nosotros</a>
+              <a href="gestion-proyectos.html" class="nav__dropdown-link">Gestion de clientes</a>
+              <div class="nav__sub-dropdown-wrap">
+                <a href="#" class="nav__dropdown-link">Paises &#9656;</a>
+                <div class="nav__sub-dropdown">
+                  <a href="#" class="nav__dropdown-link">DIFACTU Argentina</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Bolivia</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Costa Rica</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Ecuador</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Espana</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Peru</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="contactenos.html" class="nav__cta-btn">Contactanos</a>
+        </nav>
+
+        <div class="nav__toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-editable="recep-hero-title">Receptor de facturas</h1>
+      <h2 data-editable="recep-hero-subtitle" style="color:rgba(255,255,255,0.85);font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:600;margin-bottom:20px;">Registra los eventos de tus facturas</h2>
+      <p data-editable="recep-hero-text">No te quedes atras. Automatiza y optimiza el registro de los eventos asociados a las facturas electronicas para Impulsar tu Negocio, lo que te permitira:</p>
+    </div>
+    <div class="page-hero__shape">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path class="shape-fill" opacity="0.33" d="M473,67.3c-203.9,88.3-263.1-34-320.3,0C66,119.1,0,59.7,0,59.7V0h1000v59.7 c0,0-62.1,26.1-94.9,29.3c-32.8,3.3-62.8-12.3-75.8-22.1C806,49.6,745.3,8.7,694.9,4.7S492.4,59,473,67.3z"/>
+        <path class="shape-fill" opacity="0.66" d="M734,67.3c-45.5,0-77.2-23.2-129.1-39.1c-28.6-8.7-150.3-10.1-254,39.1 s-91.7-34.4-149.2,0C115.7,118.3,0,39.8,0,39.8V0h1000v36.5c0,0-28.2-18.5-92.1-18.5C810.2,18.1,775.7,67.3,734,67.3z"/>
+        <path class="shape-fill" d="M766.1,28.9c-200-57.5-266,65.5-395.1,19.5C242,1.8,242,5.4,184.8,20.6C128,35.8,132.3,44.9,89.9,52.5C28.6,63.7,0,0,0,0 h1000c0,0-9.9,40.9-83.6,48.1S829.6,47,766.1,28.9z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- BENEFIT CARDS -->
+  <section class="section">
+    <div class="container">
+      <div class="features-grid fade-up" style="grid-template-columns:repeat(3,1fr);">
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128176;</div>
+          <h3 class="feature-card__title" data-editable="recep-benefit1-title">Optimizacion de Costos</h3>
+          <p class="feature-card__text" data-editable="recep-benefit1-text">Resta las facturas electronicas como gastos en tus declaraciones de impuestos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128200;</div>
+          <h3 class="feature-card__title" data-editable="recep-benefit2-title">Beneficios Tributarios</h3>
+          <p class="feature-card__text" data-editable="recep-benefit2-text">Aprovecha beneficios como el IVA descontable.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128269;</div>
+          <h3 class="feature-card__title" data-editable="recep-benefit3-title">Facilidad en Auditorias</h3>
+          <p class="feature-card__text" data-editable="recep-benefit3-text">Simplifica las revisiones fiscales con registros claros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW EVENTS ARE REGISTERED -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="recep-events-title">Como se registran los Eventos desde DIFACTU?</h2>
+      </div>
+      <div class="fade-up" style="max-width:800px;margin:0 auto;">
+        <p style="color:var(--text-light);font-size:0.95rem;line-height:1.8;margin-bottom:16px;">Desde la plataforma DIFACTU puedes seleccionar las facturas electronicas recibidas y registrar los eventos correspondientes de manera sencilla y rapida. Los eventos que puedes gestionar incluyen:</p>
+        <ul style="margin-bottom:16px;">
+          <li style="padding:6px 0 6px 20px;font-size:0.9rem;color:var(--text);position:relative;">
+            <span style="position:absolute;left:0;color:var(--primary);font-weight:700;">&#10003;</span>
+            <strong>Acuse de recibido:</strong> Confirma que la factura fue recibida correctamente.
+          </li>
+          <li style="padding:6px 0 6px 20px;font-size:0.9rem;color:var(--text);position:relative;">
+            <span style="position:absolute;left:0;color:var(--primary);font-weight:700;">&#10003;</span>
+            <strong>Recibo de mercancia:</strong> Confirma la recepcion del bien o servicio facturado.
+          </li>
+          <li style="padding:6px 0 6px 20px;font-size:0.9rem;color:var(--text);position:relative;">
+            <span style="position:absolute;left:0;color:var(--primary);font-weight:700;">&#10003;</span>
+            <strong>Aceptacion expresa:</strong> Aprueba formalmente la factura para su pago.
+          </li>
+        </ul>
+        <p style="color:var(--text-light);font-size:0.95rem;line-height:1.8;">Estos eventos deben registrarse dentro de los <strong style="color:var(--dark);">3 dias habiles</strong> siguientes a la recepcion de la factura, conforme a la normatividad vigente de la DIAN. DIFACTU te permite gestionar este proceso de forma centralizada, automatizada y con total trazabilidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PACKAGES -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="recep-pricing-title">Paquetes de procesamiento de documentos</h2>
+      </div>
+      <div class="pricing-grid fade-up">
+        <div class="pricing-card">
+          <div class="pricing-card__docs">150</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepcion documentos</li>
+            <li>Recepcion y emision eventos DIAN</li>
+            <li>Certificado Digital</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$195.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__docs">200</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepcion documentos</li>
+            <li>Recepcion y emision eventos DIAN</li>
+            <li>Certificado Digital</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$234.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__docs">500</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepcion documentos</li>
+            <li>Recepcion y emision eventos DIAN</li>
+            <li>Certificado Digital</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$284.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__docs">1000</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepcion documentos</li>
+            <li>Recepcion y emision eventos DIAN</li>
+            <li>Certificado Digital</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$479.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__docs">2000</div>
+          <div class="pricing-card__label">Documentos</div>
+          <ul class="pricing-card__features">
+            <li>Documento soporte</li>
+            <li>Recepcion documentos</li>
+            <li>Recepcion y emision eventos DIAN</li>
+            <li>Certificado Digital</li>
+            <li>Control de Stock</li>
+            <li>Soporte 8x5</li>
+          </ul>
+          <div class="pricing-card__price">$554.900</div>
+          <div class="pricing-card__period">Valor Anual</div>
+          <a href="contactenos.html" class="btn btn--full">Contratar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SABIAS QUE -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="fade-up" style="max-width:800px;margin:0 auto;text-align:center;">
+        <h2 data-editable="recep-sabias-title" style="font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:20px;">Sabias que...</h2>
+        <p style="color:var(--text-light);font-size:1rem;line-height:1.8;">Las facturas electronicas se consideran <strong style="color:var(--dark);">aceptadas tacitamente</strong> si no son rechazadas dentro de los <strong style="color:var(--dark);">3 dias habiles</strong> posteriores al acuse de recibo de mercancia. Esto significa que si no registras el rechazo a tiempo, la factura se da por aceptada automaticamente, generando obligaciones de pago. Con DIFACTU puedes controlar estos plazos y evitar aceptaciones no deseadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASPECTOS FUNDAMENTALES -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="recep-aspectos-title">Aspectos Fundamentales de la Recepcion electronica</h2>
+      </div>
+      <div class="detail-features fade-up">
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#128229;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="recep-aspecto1-title">Confirmacion de Recepcion</h4>
+            <p data-editable="recep-aspecto1-text">El receptor de la factura electronica debe registrar el acuse de recibo como primer evento, confirmando que la factura fue recibida correctamente. Este paso es obligatorio y da inicio al conteo de los plazos legales para los demas eventos.</p>
+          </div>
+        </div>
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#128176;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="recep-aspecto2-title">Soporte de Costos</h4>
+            <p data-editable="recep-aspecto2-text">La recepcion y aceptacion de facturas electronicas permite que estas sean utilizadas como soporte de costos y deducciones en las declaraciones tributarias, incluyendo el aprovechamiento del IVA descontable y otros beneficios fiscales.</p>
+          </div>
+        </div>
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#9881;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="recep-aspecto3-title">Condiciones Tecnicas</h4>
+            <p data-editable="recep-aspecto3-text">Los eventos de recepcion deben cumplir con las especificaciones tecnicas definidas por la DIAN, incluyendo la firma digital, el formato XML estandar y la transmision electronica a traves de los canales habilitados por la entidad.</p>
+          </div>
+        </div>
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#128197;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="recep-aspecto4-title">Plazos y Condiciones</h4>
+            <p data-editable="recep-aspecto4-text">Los eventos de aceptacion o rechazo deben registrarse dentro de los 3 dias habiles siguientes a la recepcion de la factura. Cumplido este plazo sin registro de rechazo, la factura se entiende aceptada tacitamente con todas las consecuencias legales.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="recep-faq-title">Respondemos todas tus inquietudes</h2>
+      </div>
+      <div class="faq__list fade-up">
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Que es la recepcion electronica de facturas?
+            <span class="faq-item__icon">&#9660;</span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              La recepcion electronica es el proceso mediante el cual una empresa gestiona los eventos asociados a las facturas electronicas que recibe de sus proveedores. Incluye el acuse de recibo, la aceptacion o rechazo de la factura y la confirmacion de recepcion de bienes o servicios, todo conforme a la normatividad de la DIAN.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Que eventos se pueden registrar desde DIFACTU?
+            <span class="faq-item__icon">&#9660;</span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Desde DIFACTU puedes registrar los siguientes eventos: acuse de recibo de la factura, recibo del bien o prestacion del servicio, aceptacion expresa de la factura y rechazo de la factura. Todos estos eventos se transmiten automaticamente a la DIAN.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Cual es el plazo para registrar los eventos?
+            <span class="faq-item__icon">&#9660;</span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Segun la normatividad vigente, los eventos de aceptacion o rechazo deben registrarse dentro de los 3 dias habiles siguientes a la recepcion de la factura electronica. Si no se registra un rechazo dentro de este plazo, la factura se considera aceptada tacitamente.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Que sucede si no registro los eventos a tiempo?
+            <span class="faq-item__icon">&#9660;</span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Si no registras el rechazo de una factura dentro de los 3 dias habiles posteriores al acuse de recibo, la factura se entiende aceptada tacitamente. Esto implica que se genera una obligacion de pago y la factura puede ser utilizada como titulo valor por el emisor.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__question">
+            Puedo usar la recepcion electronica para soportar costos y deducciones?
+            <span class="faq-item__icon">&#9660;</span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Si. Las facturas electronicas recibidas y aceptadas pueden ser utilizadas como soporte de costos y deducciones en tus declaraciones de impuestos. Ademas, te permiten aprovechar beneficios como el IVA descontable, siempre que los eventos se hayan registrado correctamente ante la DIAN.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__question">
+            DIFACTU se integra con mi sistema contable o ERP?
+            <span class="faq-item__icon">&#9660;</span>
+          </button>
+          <div class="faq-item__answer">
+            <div class="faq-item__answer-inner">
+              Si. DIFACTU ofrece integracion flexible con cualquier ERP o sistema contable del mercado, incluyendo SAP, SIIGO, Oracle, Dynamics y muchos mas. Puedes sincronizar las facturas recibidas y los eventos registrados con tu sistema de gestion de forma automatizada.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <h2 data-editable="recep-contact-title">Necesitas mas informacion?</h2>
+          <h3 data-editable="recep-contact-subtitle">Dejanos tus datos y te contactaremos a la brevedad:</h3>
+          <p data-editable="recep-contact-text1">Estamos encantados de asistirte con tus requerimientos de recepcion electronica de facturas. Si deseas automatizar la gestion de eventos y cumplir con las regulaciones de la DIAN, estas en el lugar adecuado.</p>
+          <p data-editable="recep-contact-text2">Por favor, rellena el formulario a continuacion con tus datos de contacto y nos pondremos en comunicacion contigo.</p>
+          <p class="contact-info__highlight" data-editable="recep-contact-highlight">No dejes pasar la oportunidad de optimizar tu proceso de recepcion electronica y aprovechar los beneficios tributarios!</p>
+        </div>
+        <div class="contact-form fade-up">
+          <form data-form="contact">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Nombre" required>
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellido *</label>
+                <input type="text" id="apellido" name="apellido" class="form-control" placeholder="Apellido" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electronico *</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="correo@empresa.com" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cargo">Cargo</label>
+                <input type="text" id="cargo" name="cargo" class="form-control" placeholder="Cargo">
+              </div>
+              <div class="form-group">
+                <label for="telefono">Telefono *</label>
+                <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="Telefono" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="empresa">Empresa *</label>
+                <input type="text" id="empresa" name="empresa" class="form-control" placeholder="Empresa" required>
+              </div>
+              <div class="form-group">
+                <label for="nit">Identificador Fiscal</label>
+                <input type="text" id="nit" name="nit" class="form-control" placeholder="NIT / RUT">
+              </div>
+            </div>
+            <button type="submit" class="btn btn--full">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="../index.html" class="header__logo" style="margin-bottom:16px;">
+            <div class="header__logo-icon">D</div>
+            <span class="header__logo-text">DI<span>FACTU</span></span>
+          </a>
+          <p data-editable="recep-footer-brand">Lider de Facturacion Electronica en America Latina.</p>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="recep-footer-links-title">Enlaces</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="contactenos.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="recep-footer-social-title">Siguenos en nuestras redes sociales</h4>
+          <div class="footer__social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">yt</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright &copy; 2026 DIFACTU</span>
+        <a href="politicas-privacidad.html">Politica de Proteccion de Datos Personales</a>
+        <span>Desarrollado por DIFACTU</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Volver arriba">&#8593;</button>
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/admin.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

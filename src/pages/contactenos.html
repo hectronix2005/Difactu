@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contáctanos - DIFACTU</title>
+  <meta name="description" content="Ponte en contacto con DIFACTU. Resuelve tus dudas sobre facturación electrónica y más. Estamos listos para ayudarte.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232fc1ff'/><text x='50' y='68' font-size='48' font-weight='bold' text-anchor='middle' fill='%23101218'>D</text></svg>">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="../index.html" class="header__logo">
+          <div class="header__logo-icon">D</div>
+          <span class="header__logo-text">DI<span>FACTU</span></span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="../index.html" class="nav__link">Facturación Electrónica</a>
+          <a href="recepcion-electronica.html" class="nav__link">Recepción</a>
+          <a href="modulo-facturador.html" class="nav__link">Módulo facturador</a>
+          <a href="#" class="nav__link">Ingreso</a>
+          <div class="nav__item">
+            <a href="#" class="nav__link">Acerca de &#9662;</a>
+            <div class="nav__dropdown">
+              <a href="integraciones.html" class="nav__dropdown-link">Integraciones</a>
+              <a href="#" class="nav__dropdown-link">Nosotros</a>
+              <a href="gestion-proyectos.html" class="nav__dropdown-link">Gestión de clientes</a>
+              <div class="nav__sub-dropdown-wrap">
+                <a href="#" class="nav__dropdown-link">Países &#9656;</a>
+                <div class="nav__sub-dropdown">
+                  <a href="#" class="nav__dropdown-link">DIFACTU Argentina</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Bolivia</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Costa Rica</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Ecuador</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU España</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Perú</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="contactenos.html" class="nav__cta-btn">Contáctanos</a>
+        </nav>
+
+        <div class="nav__toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-editable="contacto-hero-title">Contáctanos</h1>
+    </div>
+    <div class="page-hero__shape">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path class="shape-fill" opacity="0.33" d="M473,67.3c-203.9,88.3-263.1-34-320.3,0C66,119.1,0,59.7,0,59.7V0h1000v59.7 c0,0-62.1,26.1-94.9,29.3c-32.8,3.3-62.8-12.3-75.8-22.1C806,49.6,745.3,8.7,694.9,4.7S492.4,59,473,67.3z"/>
+        <path class="shape-fill" opacity="0.66" d="M734,67.3c-45.5,0-77.2-23.2-129.1-39.1c-28.6-8.7-150.3-10.1-254,39.1 s-91.7-34.4-149.2,0C115.7,118.3,0,39.8,0,39.8V0h1000v36.5c0,0-28.2-18.5-92.1-18.5C810.2,18.1,775.7,67.3,734,67.3z"/>
+        <path class="shape-fill" d="M766.1,28.9c-200-57.5-266,65.5-395.1,19.5C242,1.8,242,5.4,184.8,20.6C128,35.8,132.3,44.9,89.9,52.5C28.6,63.7,0,0,0,0 h1000c0,0-9.9,40.9-83.6,48.1S829.6,47,766.1,28.9z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- LEFT: Contact Info -->
+        <div class="contact-info fade-up">
+          <h2 data-editable="contacto-title">Contáctanos:</h2>
+          <h3 data-editable="contacto-subtitle">Déjanos tus datos y te contactaremos a la brevedad:</h3>
+          <p data-editable="contacto-text1">Estamos encantados de asistirte con tus requerimientos de facturación electrónica. Si deseas simplificar tus procesos de facturación y cumplir con las regulaciones, estás en el lugar adecuado.</p>
+          <p data-editable="contacto-text2">Por favor, rellena el formulario a continuación con tus datos de contacto y nos pondremos en comunicación contigo.</p>
+          <p class="contact-info__highlight" data-editable="contacto-highlight">¡No dejes pasar la oportunidad de cumplir con la normativa de facturación electrónica establecida por el ente regulador!</p>
+        </div>
+
+        <!-- RIGHT: Contact Form -->
+        <div class="contact-form fade-up">
+          <form data-form="contact">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Nombre" required>
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellido *</label>
+                <input type="text" id="apellido" name="apellido" class="form-control" placeholder="Apellido" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="correo@empresa.com" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cargo">Cargo</label>
+                <input type="text" id="cargo" name="cargo" class="form-control" placeholder="Cargo">
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="Teléfono" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="empresa">Empresa *</label>
+                <input type="text" id="empresa" name="empresa" class="form-control" placeholder="Empresa" required>
+              </div>
+              <div class="form-group">
+                <label for="nit">Identificador Fiscal</label>
+                <input type="text" id="nit" name="nit" class="form-control" placeholder="NIT / RUT">
+              </div>
+            </div>
+            <button type="submit" class="btn btn--full">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="../index.html" class="header__logo" style="margin-bottom:16px;">
+            <div class="header__logo-icon">D</div>
+            <span class="header__logo-text">DI<span>FACTU</span></span>
+          </a>
+          <p data-editable="contacto-footer-brand">Líder de Facturación Electrónica en América Latina.</p>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="contacto-footer-links-title">Enlaces</h4>
+          <ul class="footer__links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="contactenos.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="contacto-footer-social-title">Síguenos en nuestras redes sociales</h4>
+          <div class="footer__social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">yt</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright &copy; 2026 DIFACTU</span>
+        <a href="politicas-privacidad.html">Política de Protección de Datos Personales</a>
+        <span>Desarrollado por DIFACTU</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Volver arriba">&#8593;</button>
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/admin.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturación Electrónica - DIFACTU</title>
+  <meta name="description" content="DIFACTU es el sistema para realizar facturación electrónica garantizando el cumplimiento de la normatividad de la DIAN.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232fc1ff'/><text x='50' y='68' font-size='48' font-weight='bold' text-anchor='middle' fill='%23101218'>D</text></svg>">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo">
+          <div class="header__logo-icon">D</div>
+          <span class="header__logo-text">DI<span>FACTU</span></span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="index.html" class="nav__link">Facturación Electrónica</a>
+          <a href="pages/recepcion-electronica.html" class="nav__link">Recepción</a>
+          <a href="pages/modulo-facturador.html" class="nav__link">Módulo facturador</a>
+          <a href="#" class="nav__link">Ingreso</a>
+          <div class="nav__item">
+            <a href="#" class="nav__link">Acerca de &#9662;</a>
+            <div class="nav__dropdown">
+              <a href="pages/integraciones.html" class="nav__dropdown-link">Integraciones</a>
+              <a href="#" class="nav__dropdown-link">Nosotros</a>
+              <a href="pages/gestion-proyectos.html" class="nav__dropdown-link">Gestión de clientes</a>
+              <div class="nav__sub-dropdown-wrap">
+                <a href="#" class="nav__dropdown-link">Países &#9656;</a>
+                <div class="nav__sub-dropdown">
+                  <a href="#" class="nav__dropdown-link">DIFACTU Argentina</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Bolivia</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Costa Rica</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Ecuador</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU España</a>
+                  <a href="#" class="nav__dropdown-link">DIFACTU Perú</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="pages/contactenos.html" class="nav__cta-btn">Contáctanos</a>
+        </nav>
+
+        <div class="nav__toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <h1 class="hero__title" data-editable="home-hero-title">Facturación<br>Electrónica</h1>
+      <p class="hero__text" data-editable="home-hero-text">DIFACTU es el sistema para realizar facturación electrónica garantizando el cumplimiento de la normatividad de la DIAN.</p>
+      <a href="pages/contactenos.html" class="hero__btn" data-editable="home-hero-btn">Contáctanos</a>
+    </div>
+    <div class="hero__shape">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path class="shape-fill" opacity="0.33" d="M473,67.3c-203.9,88.3-263.1-34-320.3,0C66,119.1,0,59.7,0,59.7V0h1000v59.7 c0,0-62.1,26.1-94.9,29.3c-32.8,3.3-62.8-12.3-75.8-22.1C806,49.6,745.3,8.7,694.9,4.7S492.4,59,473,67.3z"/>
+        <path class="shape-fill" opacity="0.66" d="M734,67.3c-45.5,0-77.2-23.2-129.1-39.1c-28.6-8.7-150.3-10.1-254,39.1 s-91.7-34.4-149.2,0C115.7,118.3,0,39.8,0,39.8V0h1000v36.5c0,0-28.2-18.5-92.1-18.5C810.2,18.1,775.7,67.3,734,67.3z"/>
+        <path class="shape-fill" d="M766.1,28.9c-200-57.5-266,65.5-395.1,19.5C242,1.8,242,5.4,184.8,20.6C128,35.8,132.3,44.9,89.9,52.5C28.6,63.7,0,0,0,0 h1000c0,0-9.9,40.9-83.6,48.1S829.6,47,766.1,28.9z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- LOGO CAROUSEL -->
+  <section class="logos-section">
+    <div class="container">
+      <p class="logos-section__title" data-editable="home-logos-title">En Colombia ellos<br>nos eligen</p>
+    </div>
+    <div class="logos-carousel">
+      <div class="logos-carousel__track" id="logoCarouselTrack">
+        <div class="logos-carousel__item" data-carousel-item="0"><span data-editable="home-carousel-0">Plastilene</span></div>
+        <div class="logos-carousel__item" data-carousel-item="1"><span data-editable="home-carousel-1">Scotiabank</span></div>
+        <div class="logos-carousel__item" data-carousel-item="2"><span data-editable="home-carousel-2">Accenture</span></div>
+        <div class="logos-carousel__item" data-carousel-item="3"><span data-editable="home-carousel-3">Racafé</span></div>
+        <div class="logos-carousel__item" data-carousel-item="4"><span data-editable="home-carousel-4">Siegfried</span></div>
+        <div class="logos-carousel__item" data-carousel-item="5"><span data-editable="home-carousel-5">Michael Page</span></div>
+        <div class="logos-carousel__item" data-carousel-item="6"><span data-editable="home-carousel-6">Despegar</span></div>
+        <div class="logos-carousel__item" data-carousel-item="7"><span data-editable="home-carousel-7">Eurofarma</span></div>
+        <div class="logos-carousel__item" data-carousel-item="8"><span data-editable="home-carousel-8">Avery Dennison</span></div>
+        <div class="logos-carousel__item" data-carousel-item="9"><span data-editable="home-carousel-9">Nestlé</span></div>
+        <div class="logos-carousel__item" data-carousel-item="10"><span data-editable="home-carousel-10">Picap</span></div>
+        <div class="logos-carousel__item" data-carousel-item="11"><span data-editable="home-carousel-11">Diebold Nixdorf</span></div>
+        <div class="logos-carousel__item" data-carousel-item="12"><span data-editable="home-carousel-12">Lafayette</span></div>
+        <div class="logos-carousel__item" data-carousel-item="13"><span data-editable="home-carousel-13">Disney</span></div>
+        <div class="logos-carousel__item" data-carousel-item="14"><span data-editable="home-carousel-14">Efecty</span></div>
+        <div class="logos-carousel__item" data-carousel-item="15"><span data-editable="home-carousel-15">Wingo</span></div>
+        <div class="logos-carousel__item" data-carousel-item="16"><span data-editable="home-carousel-16">Platzi</span></div>
+        <div class="logos-carousel__item" data-carousel-item="17"><span data-editable="home-carousel-17">Planeta</span></div>
+        <div class="logos-carousel__item" data-carousel-item="18"><span data-editable="home-carousel-18">Semana</span></div>
+        <div class="logos-carousel__item" data-carousel-item="19"><span data-editable="home-carousel-19">Siemens</span></div>
+        <div class="logos-carousel__item" data-carousel-item="20"><span data-editable="home-carousel-20">Copa Airlines</span></div>
+        <!-- Duplicado para loop continuo -->
+        <div class="logos-carousel__item logos-carousel__clone"><span>Plastilene</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Scotiabank</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Accenture</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Racafé</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Siegfried</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Michael Page</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Despegar</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Eurofarma</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Avery Dennison</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Nestlé</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Picap</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Diebold Nixdorf</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Lafayette</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Disney</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Efecty</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Wingo</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Platzi</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Planeta</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Semana</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Siemens</span></div>
+        <div class="logos-carousel__item logos-carousel__clone"><span>Copa Airlines</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTOS EN FACTURACIÓN ELECTRÓNICA -->
+  <section class="section" id="caracteristicas">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="home-expertos-title">Expertos En Facturación Electrónica</h2>
+        <p data-editable="home-expertos-text">Somos una plataforma especializada en la emisión, recepción y almacenamiento de facturas electrónicas, diseñada para operar de forma segura, eficiente y alineada con la normativa vigente. Acompañamos empresas de todos los sectores e industrias en su camino hacia el cumplimiento fiscal y la gestión electrónica confiable de sus procesos.</p>
+      </div>
+
+      <div class="features-grid fade-up">
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128279;</div>
+          <h3 class="feature-card__title" data-editable="home-feat1-title">Integración flexible con cualquier ERP</h3>
+          <p class="feature-card__text" data-editable="home-feat1-text">La adaptabilidad de la solución te permite impulsar la integración con cualquier Sistema de gestión ERP existente en el mercado.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128202;</div>
+          <h3 class="feature-card__title" data-editable="home-feat2-title">Monitoreo de facturas</h3>
+          <p class="feature-card__text" data-editable="home-feat2-text">Visibiliza en tiempo real el estado del envío de tus facturas a tus clientes, obteniendo la traza probatoria para la emisión de facturas.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">&#128187;</div>
+          <h3 class="feature-card__title" data-editable="home-feat3-title">Soporte especializado</h3>
+          <p class="feature-card__text" data-editable="home-feat3-text">Contamos con una mesa de ayuda que brinda consultoría y soporte al flujo de facturación electrónica, convirtiéndose en un apoyo a tu equipo funcional.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">&#9889;</div>
+          <h3 class="feature-card__title" data-editable="home-feat4-title">Automatice procesos</h3>
+          <p class="feature-card__text" data-editable="home-feat4-text">Sistematice sus procesos de Facturación Electrónica y ahorre tiempo y costos indirectos que conlleva la realización del libro ventas actualmente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARACTERÍSTICAS DETALLADAS -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="detail-features fade-up">
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#128100;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="home-detail1-title">Autogestión</h4>
+            <p data-editable="home-detail1-text">Podrás autogestionar tu certificado de firma, renovación de numeraciones, usuarios emisores internos y muchas más funcionalidades que te permitirán tener el control de tu lado.</p>
+          </div>
+        </div>
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#128274;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="home-detail2-title">Seguridad</h4>
+            <p data-editable="home-detail2-text">Evolucionamos con el mercado tecnológico, implementando las mejores prácticas para garantizar la seguridad de la información de nuestros clientes. Contamos con certificación ISO 27001 y aplicamos las mejores prácticas de desarrollo.</p>
+          </div>
+        </div>
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#128203;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="home-detail3-title">Funciones de gestión</h4>
+            <p data-editable="home-detail3-text">Descarga listados de información para integrarlos en tus procesos de control. Centraliza datos sobre emisiones relacionados en un solo lugar. Nuestras funcionalidades se adaptan a tus necesidades específicas.</p>
+          </div>
+        </div>
+        <div class="detail-feature">
+          <div class="detail-feature__icon">&#9729;&#65039;</div>
+          <div class="detail-feature__content">
+            <h4 data-editable="home-detail4-title">Adecuado a la normativa</h4>
+            <p data-editable="home-detail4-text">En DIFACTU, la protección de tus datos es nuestra prioridad. Por eso, hemos elegido alojar nuestra plataforma en Microsoft Azure, una infraestructura de nube líder en seguridad y confiabilidad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES ADICIONALES -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="home-caract-title">Características</h2>
+        <p data-editable="home-caract-subtitle">Funcionalidades adicionales</p>
+      </div>
+      <div class="add-features-grid fade-up">
+        <div class="add-feature-card">
+          <h4 data-editable="home-addfeat1-title">Mail Tracking</h4>
+          <p data-editable="home-addfeat1-text">Ten la seguridad de que tus clientes reciben sus facturas por correo mediante un seguimiento continuo del estado de los mismos a través de la plataforma.</p>
+        </div>
+        <div class="add-feature-card">
+          <h4 data-editable="home-addfeat2-title">Portal proveedores</h4>
+          <p data-editable="home-addfeat2-text">Recibe documentos de tus clientes a través de una plataforma integrada a DIFACTU sin correr el riesgo de filtrar información privada de tu compañía.</p>
+        </div>
+        <div class="add-feature-card">
+          <h4 data-editable="home-addfeat3-title">MiddleWare Interfaz de Archivos</h4>
+          <p data-editable="home-addfeat3-text">Una integración de enlace de archivos entre el sistema de gestión del cliente y con DIFACTU a través de Web Service.</p>
+        </div>
+        <div class="add-feature-card">
+          <h4 data-editable="home-addfeat4-title">Monitor SAP</h4>
+          <p data-editable="home-addfeat4-text">DIFACTU elimina la necesidad de desarrollar software personalizado para la facturación electrónica. Aprovecha nuestra solución lista para usar, ahorra tiempo y recursos.</p>
+        </div>
+        <div class="add-feature-card">
+          <h4 data-editable="home-addfeat5-title">Personalización del portal</h4>
+          <p data-editable="home-addfeat5-text">Implementa tu línea gráfica dentro del portal, la adecuaremos según tus colores corporativos e incorporación del logo del cliente.</p>
+        </div>
+        <div class="add-feature-card">
+          <h4 data-editable="home-addfeat6-title">Acceso Omnicanal</h4>
+          <p data-editable="home-addfeat6-text">Obtén toda la información acerca de la facturación en tu empresa, ya sea desde tu hogar o incluso desde tu dispositivo móvil en cualquier parte del mundo a través de nuestro portal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ DIFACTU -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="home-porque-title">Por qué DIFACTU</h2>
+      </div>
+      <div class="why-grid fade-up">
+        <div class="why-card">
+          <div class="why-card__icon">&#128172;</div>
+          <h4 data-editable="home-why1-title">Excelente soporte</h4>
+          <p data-editable="home-why1-text">Contamos con un equipo experto en facturación electrónica listo acompañarte en la implementación de la facturación electrónica, tus dudas o eventualidades.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">&#128197;</div>
+          <h4 data-editable="home-why2-title">Experiencia</h4>
+          <p data-editable="home-why2-text">Con más de 15 años de experiencia en facturación electrónica, nos posicionamos como una solución robusta para cualquier tipo o tamaño de empresa que se requiera.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">&#127758;</div>
+          <h4 data-editable="home-why3-title">Presencia integral</h4>
+          <p data-editable="home-why3-text">Desarrollamos un software de confianza por miles de Pymes y Grandes Empresas que hacen de DIFACTU el Sistema elegido en 7 Países actualmente.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">&#129309;</div>
+          <h4 data-editable="home-why4-title">Vocación al cliente</h4>
+          <p data-editable="home-why4-text">Más que una empresa, somos tu aliado, nos constituimos como parte de tu equipo y trabajamos codo a codo para entender tus necesidades y ayudarte ante cualquier eventualidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRACIONES (teaser) -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header fade-up">
+        <h2 data-editable="home-integ-title">Integraciones</h2>
+      </div>
+      <div class="content-split fade-up">
+        <div class="content-visual">
+          <div class="content-visual__placeholder">
+            <p style="font-size:1.2rem;font-weight:700;color:var(--dark);margin-bottom:16px;">Integraciones</p>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+              <div style="padding:16px;background:var(--bg-light);border-radius:8px;font-weight:700;color:var(--primary);font-size:0.9rem;">SAP</div>
+              <div style="padding:16px;background:var(--bg-light);border-radius:8px;font-weight:700;color:var(--primary);font-size:0.9rem;">SIIGO</div>
+              <div style="padding:16px;background:var(--bg-light);border-radius:8px;font-weight:700;color:var(--primary);font-size:0.9rem;">Oracle</div>
+              <div style="padding:16px;background:var(--bg-light);border-radius:8px;font-weight:700;color:var(--primary);font-size:0.9rem;">Dynamics</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2 data-editable="home-integ-title2">Integraciones</h2>
+          <p data-editable="home-integ-text">Sincroniza DIFACTU a tu ERP o sistema contable y genera información precisa en tiempo real sobre contabilidad de tu empresa.</p>
+          <a href="pages/integraciones.html" class="btn">Ver integraciones</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <h2 data-editable="home-contact-title">Contáctanos:</h2>
+          <h3 data-editable="home-contact-subtitle">Déjanos tus datos y te contactaremos a la brevedad:</h3>
+          <p data-editable="home-contact-text1">Estamos encantados de asistirte con tus requerimientos de facturación electrónica. Si deseas simplificar tus procesos de facturación y cumplir con las regulaciones, estás en el lugar adecuado.</p>
+          <p data-editable="home-contact-text2">Por favor, rellena el formulario a continuación con tus datos de contacto y nos pondremos en comunicación contigo.</p>
+          <p class="contact-info__highlight" data-editable="home-contact-highlight">¡No dejes pasar la oportunidad de cumplir con la normativa de facturación electrónica establecida por el ente regulador!</p>
+        </div>
+        <div class="contact-form fade-up">
+          <form data-form="contact">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Nombre" required>
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellido *</label>
+                <input type="text" id="apellido" name="apellido" class="form-control" placeholder="Apellido" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="correo@empresa.com" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cargo">Cargo</label>
+                <input type="text" id="cargo" name="cargo" class="form-control" placeholder="Cargo">
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="Teléfono" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="empresa">Empresa *</label>
+                <input type="text" id="empresa" name="empresa" class="form-control" placeholder="Empresa" required>
+              </div>
+              <div class="form-group">
+                <label for="nit">Identificador Fiscal</label>
+                <input type="text" id="nit" name="nit" class="form-control" placeholder="NIT / RUT">
+              </div>
+            </div>
+            <button type="submit" class="btn btn--full">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="header__logo" style="margin-bottom:16px;">
+            <div class="header__logo-icon">D</div>
+            <span class="header__logo-text">DI<span>FACTU</span></span>
+          </a>
+          <p data-editable="home-footer-brand">Líder de Facturación Electrónica en América Latina.</p>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="home-footer-links-title">Enlaces</h4>
+          <ul class="footer__links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="pages/contactenos.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__title" data-editable="home-footer-social-title">Síguenos en nuestras redes sociales</h4>
+          <div class="footer__social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">yt</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Copyright &copy; 2026 DIFACTU</span>
+        <a href="pages/politicas-privacidad.html">Política de Protección de Datos Personales</a>
+        <span>Desarrollado por DIFACTU</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Volver arriba">&#8593;</button>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
