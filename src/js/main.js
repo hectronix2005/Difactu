@@ -10,8 +10,15 @@ document.addEventListener('DOMContentLoaded', () => {
 function initHeader() {
   const header = document.querySelector('.header');
   if (!header) return;
+  let ticking = false;
   const onScroll = () => {
-    header.classList.toggle('header--scrolled', window.scrollY > 50);
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        header.classList.toggle('header--scrolled', window.scrollY > 50);
+        ticking = false;
+      });
+      ticking = true;
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -41,9 +48,23 @@ function initFAQ() {
   document.querySelectorAll('.faq-item__question').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-item__answer');
       const isActive = item.classList.contains('faq-item--active');
-      document.querySelectorAll('.faq-item--active').forEach(el => el.classList.remove('faq-item--active'));
-      if (!isActive) item.classList.add('faq-item--active');
+
+      document.querySelectorAll('.faq-item--active').forEach(el => {
+        const elAnswer = el.querySelector('.faq-item__answer');
+        if (elAnswer) elAnswer.style.maxHeight = '';
+        el.classList.remove('faq-item--active');
+      });
+
+      if (!isActive) {
+        item.classList.add('faq-item--active');
+        if (answer) {
+          requestAnimationFrame(() => {
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          });
+        }
+      }
     });
   });
 }
@@ -52,8 +73,29 @@ function initScrollAnimations() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        const el = entry.target;
+        el.classList.add('visible');
+
+        // Stagger children (cards, features, pricing items)
+        const children = el.querySelectorAll(
+          '.feature-card, .detail-feature, .add-feature-card, .why-card, .pricing-card, .faq-item'
+        );
+        if (children.length > 0) {
+          children.forEach((child, i) => {
+            child.style.opacity = '0';
+            child.style.transform = 'translateY(20px)';
+            child.style.transition = 'none';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                child.style.transition = `opacity 0.5s cubic-bezier(0.4,0,0.2,1) ${i * 0.08}s, transform 0.5s cubic-bezier(0.4,0,0.2,1) ${i * 0.08}s`;
+                child.style.opacity = '1';
+                child.style.transform = 'translateY(0)';
+              });
+            });
+          });
+        }
+
+        observer.unobserve(el);
       }
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
@@ -99,6 +141,18 @@ function initForms() {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
       }, 1500);
+    });
+
+    // Focus state for form groups
+    form.querySelectorAll('.form-control').forEach(input => {
+      input.addEventListener('focus', () => {
+        const group = input.closest('.form-group');
+        if (group) group.classList.add('form-group--focused');
+      });
+      input.addEventListener('blur', () => {
+        const group = input.closest('.form-group');
+        if (group) group.classList.remove('form-group--focused');
+      });
     });
   });
 }
