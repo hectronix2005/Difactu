@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# Vuelve a publicar una versión anterior en GitHub Pages.
+# Uso: bin/rollback [--seco] [--sin-esperar] [versión]
+#   sin versión    la anterior a la desplegada
+#   --seco         solo dice qué haría y comprueba que la etiqueta existe
+#   --sin-esperar  lanza el despliegue y sale (lo usa el rollback automático)
+set -euo pipefail
+
+REPO="hectronix2005/Difactu"
+URL="${SITIO_URL:-https://hectronix2005.github.io/Difactu}"
+FLUJO="deploy.yml"
+RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+PATRON='^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+$'
+
+morir() { echo "ERROR: $*" >&2; exit 1; }
+
+# Aviso a la flota: nunca rompe el rollback.
+avisar() {
+  local texto="$1" bandeja="$HOME/RubymineProjects/Ultron/monitor/bandeja.sh"
+  [[ -n "${GITHUB_ACTIONS:-}" ]] && return 0
+  if [[ -f "$bandeja" ]] && printf 'Rollback de Difactu\n\n%s\n' "$texto" | bash "$bandeja" dejar-en air Ultron - >/dev/null 2>&1; then
+    return 0
+  fi
+  ssh -o BatchMode=yes -o ConnectTimeout=10 air \
+    "python3 ~/RubymineProjects/Ultron/web/wt_push.py --tag rollback 'Rollback de Difactu' $(printf '%q' "$texto")" \
+    >/dev/null 2>&1 || echo "Aviso: no se pudo avisar a la flota." >&2
+}
+
+seco=0
+esperar=1
+destino=""
+for arg in "$@"; do
+  case "$arg" in
+    --seco) seco=1 ;;
+    --sin-esperar) esperar=0 ;;
+    -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+    -*) morir "opción desconocida: $arg" ;;
+    *) [[ -z "$destino" ]] || morir "solo se admite una versión"; destino="$arg" ;;
+  esac
+done
+
+# "versión commit", de la más antigua a la más nueva (etiquetas de origin).
+refs="$(git -C "$RAIZ" ls-remote --tags origin 'v*')" || morir "no se pudo leer las etiquetas de origin"
+etiquetas="$(awk '{ n=$2; sub("refs/tags/","",n); if (sub(/\^\{\}$/,"",n)) c[n]=$1; else if (!(n in c)) c[n]=$1 }
+  END { for (n in c) print n, c[n] }' <<<"$refs" | { grep -E '^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+ ' || true; } | sort -V)"
+[[ -n "$etiquetas" ]] || morir "no hay ninguna versión etiquetada"
+
+commit_de() { awk -v v="$1" '$1==v { print $2 }' <<<"$etiquetas"; }
+ultima="$(tail -n 1 <<<"$etiquetas" | cut -d' ' -f1)"
+
+# Qué sirve producción ahora.
+servido="$(curl -fsS --max-time 15 "$URL/version.json?t=$(date +%s)" 2>/dev/null || true)"
+actual="$(sed -nE 's/.*"version": *"([^"]+)".*/\1/p' <<<"$servido")"
+actual_sha="$(sed -nE 's/.*"sha": *"([0-9a-f]+)".*/\1/p' <<<"$servido")"
+if [[ -n "$actual" ]]; then
+  echo "Desplegada: $actual (${actual_sha:0:7})"
+elif curl -fsS --max-time 15 -o /dev/null "$URL/" 2>/dev/null; then
+  actual="$ultima"
+  actual_sha="$(commit_de "$ultima")"
+  echo "Desplegada: $actual (${actual_sha:0:7}), supuesta: el sitio aún no publica version.json"
+else
+  echo "Desplegada: desconocida (el sitio no responde)"
+fi
+
+if [[ -z "$destino" ]]; then
+  if [[ -z "$actual" || -z "$(commit_de "$actual")" ]]; then
+    # Sin respuesta o versión sin etiquetar (sonda fallida): la última buena.
+    destino="$ultima"
+  else
+    destino="$(awk -v a="$actual" -v s="$actual_sha" '$1==a { exit } $2!=s { p=$1 } END { print p }' <<<"$etiquetas")"
+  fi
+fi
+
+if [[ -z "$destino" ]]; then
+  echo "No hay una versión anterior a $actual."
+  ((seco)) && exit 0
+  exit 1
+fi
+
+[[ "$destino" =~ $PATRON ]] || morir "versión no válida: $destino (formato vAAAA.MM.DD-N)"
+sha="$(commit_de "$destino")"
+[[ -n "$sha" ]] || morir "la etiqueta $destino no existe en origin"
+echo "Destino:    $destino (${sha:0:7}), etiqueta presente en origin"
+echo "No hay base de datos: no se restaura nada más que el sitio."
+
+if ((seco)); then
+  echo "[seco] Ejecutaría: gh workflow run $FLUJO -R $REPO --ref main -f version=$destino"
+  echo "[seco] No se ha tocado nada."
+  exit 0
+fi
+
+command -v gh >/dev/null || morir "falta gh"
+# Margen por si el reloj local va adelantado.
+inicio="$(date -u -v-1M +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -d '1 minute ago' +%Y-%m-%dT%H:%M:%SZ)"
+gh workflow run "$FLUJO" -R "$REPO" --ref main -f version="$destino" || morir "no se pudo lanzar el despliegue"
+
+if ((!esperar)); then
+  echo "Rollback a $destino lanzado: https://github.com/$REPO/actions"
+  avisar "Lanzado el rollback a $destino (sin esperar el resultado)."
+  exit 0
+fi
+
+id=""
+for _ in $(seq 1 30); do
+  sleep 4
+  id="$(gh run list -R "$REPO" --workflow "$FLUJO" --event workflow_dispatch --limit 10 \
+    --json databaseId,createdAt,displayTitle \
+    --jq "[.[] | select(.createdAt >= \"$inicio\" and .displayTitle == \"Rollback a $destino\")][0].databaseId // empty" || true)"
+  [[ -n "$id" ]] && break
+done
+
+if [[ -n "$id" ]] && gh run watch "$id" -R "$REPO" --exit-status && "$RAIZ/bin/sonda" "$sha"; then
+  avisar "Rollback a $destino hecho, sonda en verde."
+  echo "Ojo: main sigue igual; el próximo push vuelve a publicar su contenido."
+else
+  avisar "El rollback a $destino FALLÓ. Revisar https://github.com/$REPO/actions"
+  morir "el rollback a $destino no terminó bien"
+fi
