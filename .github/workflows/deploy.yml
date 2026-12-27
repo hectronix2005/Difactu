@@ -1,17 +1,25 @@
 name: Deploy to GitHub Pages
+run-name: ${{ inputs.version && format('Rollback a {0}', inputs.version) || format('Deploy {0}', github.sha) }}
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta a republicar (rollback). Vacío = desplegar main.
+        required: false
+        type: string
 
 permissions:
-  contents: read
+  contents: write   # etiqueta y Release
   pages: write
   id-token: write
+  actions: write    # el rollback automático lanza este mismo workflow
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -19,11 +27,87 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PEDIDA: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar la versión
+        id: version
+        run: |
+          patron='^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+$'
+          listar() { git tag -l 'v*' "$@" | grep -E "$patron" | sort -V; }
+
+          if [[ -n "$PEDIDA" ]]; then
+            [[ "$PEDIDA" =~ $patron ]] || { echo "Versión no válida"; exit 1; }
+            version="$PEDIDA"
+            sha="$(git rev-parse --verify "refs/tags/$PEDIDA^{commit}")"
+          else
+            sha="$GITHUB_SHA"
+            version="$(listar --points-at "$sha" | tail -n 1 || true)"
+            if [[ -z "$version" ]]; then
+              hoy="v$(TZ=America/Bogota date +%Y.%m.%d)"
+              n="$(listar | sed -n "s/^${hoy//./\\.}-//p" | tail -n 1)"
+              version="$hoy-$(( ${n:-0} + 1 ))"
+            fi
+          fi
+
+          # Lo que se sirve antes de desplegar: destino del rollback automático.
+          previa="$(curl -fsS --max-time 15 "https://hectronix2005.github.io/Difactu/version.json?t=$(date +%s)" \
+            | sed -nE 's/.*"version": *"([^"]+)".*/\1/p' || true)"
+          if [[ ! "$previa" =~ $patron ]] || ! git rev-parse -q --verify "refs/tags/$previa" >/dev/null; then
+            previa="$(listar | tail -n 1 || true)"
+          fi
+
+          mkdir -p "$RUNNER_TEMP/sitio"
+          git archive "$sha" src | tar -x -C "$RUNNER_TEMP/sitio"
+          printf '{"version": "%s", "sha": "%s"}\n' "$version" "$sha" > "$RUNNER_TEMP/sitio/src/version.json"
+
+          { echo "version=$version"; echo "sha=$sha"; echo "previa=$previa"; } >> "$GITHUB_OUTPUT"
+
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: src
+          path: ${{ runner.temp }}/sitio/src
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Sonda de salud
+        id: sonda
+        run: bin/sonda "${{ steps.version.outputs.sha }}"
+
+      - name: Etiquetar la versión
+        id: etiqueta
+        if: ${{ !inputs.version }}
+        continue-on-error: true
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if ! git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$VERSION" -m "Despliegue $VERSION" "$GITHUB_SHA"
+            git push origin "refs/tags/$VERSION"
+          fi
+          gh release view "$VERSION" >/dev/null 2>&1 || gh release create "$VERSION" --verify-tag --generate-notes
+
+      - name: Avisar si no se pudo etiquetar
+        if: ${{ steps.etiqueta.outcome == 'failure' }}
+        run: echo "::warning::Desplegado, pero sin etiqueta o Release de ${{ steps.version.outputs.version }}"
+
+      # Solo en despliegues normales: un rollback nunca lanza otro.
+      - name: Rollback automático
+        if: ${{ failure() && steps.sonda.outcome == 'failure' && !inputs.version && steps.version.outputs.previa != '' }}
+        env:
+          PREVIA: ${{ steps.version.outputs.previa }}
+        run: |
+          # Un push posterior en espera sería reemplazado por el rollback: se le deja publicar.
+          ultimo="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [[ -n "$ultimo" && "$ultimo" != "$GITHUB_SHA" ]]; then
+            echo "::warning::main tiene un commit más nuevo; no se hace rollback para no cancelar su despliegue"
+            exit 0
+          fi
+          bin/rollback --sin-esperar "$PREVIA"

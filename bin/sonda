@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Sonda de salud de producción (GitHub Pages).
+# Uso: bin/sonda [sha_esperado] [intentos]
+# Con sha_esperado exige además que version.json sirva ese commit.
+set -uo pipefail
+
+URL="${SITIO_URL:-https://hectronix2005.github.io/Difactu}"
+esperado="${1:-}"
+intentos="${2:-30}"
+
+pedir() { curl -fsS --max-time 15 "$URL/$1?sonda=$(date +%s)-$RANDOM"; }
+
+comprobar() {
+  local inicio
+  inicio="$(pedir index.html)" || return 1
+  [[ "$inicio" == *DIFACTU* ]] || return 1
+  pedir css/style.css >/dev/null || return 1
+  pedir js/main.js >/dev/null || return 1
+  if [[ -n "$esperado" ]]; then
+    [[ "$(pedir version.json)" == *"\"$esperado\""* ]] || return 1
+  fi
+}
+
+for ((i = 1; i <= intentos; i++)); do
+  if comprobar; then
+    echo "Sonda en verde: $URL ${esperado:+(commit ${esperado:0:7})}"
+    exit 0
+  fi
+  if ((i < intentos)); then sleep 10; fi
+done
+
+echo "Sonda en ROJO: $URL ${esperado:+(se esperaba el commit ${esperado:0:7})}" >&2
+exit 1
